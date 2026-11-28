@@ -8,8 +8,6 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    env:
-      TEST_MONGO_URI: mongodb://127.0.0.1:27017/basketna_part3_test
     services:
       mongo:
         image: mongo:7
@@ -47,3 +45,4 @@ jobs:
           cache-dependency-path: client/package-lock.json
       - run: npm ci
       - run: npm test
+      - run: npm run build
